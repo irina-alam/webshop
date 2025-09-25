@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cart</title>
+  <link rel="stylesheet" href="scss/styles.css">
+</head>
+<body>
+  <h1>Your Cart</h1>
+  <div id="cart"></div>
+  <a href="checkout.html">Go to Checkout</a>
+
+  <script type="module">
+    import { loadCart, updateQty, removeItem, cartTotal } from "./dist/cart.js";
+
+    function render() {
+      const cart = loadCart();
+      const div = document.getElementById("cart");
+      div.innerHTML = "";
+      cart.forEach(item => {
+        div.innerHTML += `
+          <p>${item.name} - $${item.price} x ${item.qty}
+          <button onclick="updateQty('${item.id}', ${item.qty + 1})">+</button>
+          <button onclick="updateQty('${item.id}', ${item.qty - 1})">-</button>
+          <button onclick="removeItem('${item.id}')">Remove</button></p>
+        `;
+      });
+      div.innerHTML += `<h3>Total: $${cartTotal()}</h3>`;
+    }
+
+    render();
+  </script>
+</body>
+</html>
